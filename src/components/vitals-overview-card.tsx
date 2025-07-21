@@ -20,7 +20,6 @@ export function VitalsOverviewCard({ title, value, icon, status, statusText }: V
         <div className="text-2xl font-bold flex items-center gap-2">
             <span className={cn({
                 "text-destructive": status === 'high' || status === 'low',
-                "text-primary": status === 'normal',
             })}>{value}</span>
         </div>
         <p className="text-xs text-muted-foreground pt-1">{statusText}</p>

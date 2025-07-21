@@ -21,45 +21,35 @@ type CriticalAlertProps = {
 export function CriticalAlert({ onClose }: CriticalAlertProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isMuted, setIsMuted] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
 
   useEffect(() => {
-    // Pre-create the audio element
-    if (!audioRef.current) {
-        audioRef.current = new Audio("https://www.soundjay.com/transportation/sounds/ambulance-siren-01.mp3");
-        audioRef.current.loop = true;
-    }
-    
-    const playPromise = audioRef.current?.play();
-
-    if (playPromise !== undefined) {
-      playPromise.catch(error => {
-        console.error("Audio autoplay was prevented:", error);
-        // Autoplay was prevented. We'll wait for user interaction.
-      });
+    const audio = audioRef.current;
+    if (audio) {
+      audio.loop = true;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.error("Audio autoplay was prevented. User interaction might be required.", error);
+        });
+      }
     }
 
-    // Cleanup when component unmounts
     return () => {
-      audioRef.current?.pause();
-      if(audioRef.current) {
-        audioRef.current.currentTime = 0;
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
       }
     };
   }, []);
 
   const handleAcknowledge = () => {
-    audioRef.current?.pause();
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+    }
     onClose();
   }
   
-  const handleUserInteraction = () => {
-    if (!hasInteracted) {
-        setHasInteracted(true);
-        audioRef.current?.play().catch(e => console.error("Could not play audio on interaction", e));
-    }
-  }
-
   const toggleMute = () => {
       if(audioRef.current) {
           audioRef.current.muted = !audioRef.current.muted;
@@ -67,10 +57,9 @@ export function CriticalAlert({ onClose }: CriticalAlertProps) {
       }
   }
 
-
   return (
     <AlertDialog open={true} onOpenChange={handleAcknowledge}>
-      <AlertDialogContent onPointerDownOutside={(e) => e.preventDefault()} onClick={handleUserInteraction}>
+      <AlertDialogContent onPointerDownOutside={(e) => e.preventDefault()}>
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">
             <AlertTriangle className="h-8 w-8 text-destructive animate-pulse" />
@@ -87,6 +76,7 @@ export function CriticalAlert({ onClose }: CriticalAlertProps) {
           </Button>
           <AlertDialogAction onClick={handleAcknowledge} className="text-lg px-6 py-4">Acknowledge</AlertDialogAction>
         </AlertDialogFooter>
+         <audio ref={audioRef} src="https://www.soundjay.com/transportation/sounds/ambulance-siren-01.mp3" preload="auto" />
       </AlertDialogContent>
     </AlertDialog>
   );
