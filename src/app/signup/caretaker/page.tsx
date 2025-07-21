@@ -15,6 +15,7 @@ export default function CaretakerSignup() {
   const { signup } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [location, setLocation] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,7 +29,7 @@ export default function CaretakerSignup() {
     setLoading(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
-    signup({ email, name, role: 'caretaker' });
+    signup({ email, name, location, role: 'caretaker' });
     router.push('/');
   };
 
@@ -65,6 +66,17 @@ export default function CaretakerSignup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
+            </div>
+            <div className="grid gap-2">
+                <Label htmlFor="location">Location</Label>
+                <Input
+                    id="location"
+                    type="text"
+                    placeholder="e.g., San Francisco, CA"
+                    required
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="password">Password</Label>

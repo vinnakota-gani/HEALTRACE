@@ -14,12 +14,29 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { useState } from 'react';
 
 export default function SettingsPage() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
+  const [name, setName] = useState(user?.name || '');
+  const [email, setEmail] = useState(user?.email || '');
+  const [location, setLocation] = useState(user?.location || '');
 
   if (!user) {
     return null; // Or a loading/redirect component
+  }
+
+  const handleSaveChanges = (e: React.FormEvent) => {
+    e.preventDefault();
+    if(user) {
+        updateUser({
+            ...user,
+            name,
+            email,
+            location
+        });
+        alert('Changes saved!');
+    }
   }
 
   return (
@@ -47,22 +64,26 @@ export default function SettingsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form className="grid gap-4">
+                <form className="grid gap-4" onSubmit={handleSaveChanges}>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="grid gap-2">
                       <Label htmlFor="full-name">Full Name</Label>
-                      <Input id="full-name" defaultValue={user.name} />
+                      <Input id="full-name" value={name} onChange={e => setName(e.target.value)} />
                     </div>
                      <div className="grid gap-2">
                       <Label htmlFor="email">Email</Label>
-                      <Input id="email" type="email" defaultValue={user.email} />
+                      <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} />
                     </div>
                   </div>
+                   <div className="grid gap-2">
+                      <Label htmlFor="location">Location</Label>
+                      <Input id="location" value={location} onChange={e => setLocation(e.target.value)} placeholder="e.g., San Francisco, CA" />
+                    </div>
                    <div className="grid gap-2">
                       <Label htmlFor="role">Role</Label>
                       <Input id="role" defaultValue={user.role} readOnly disabled />
                     </div>
-                  <Button>Save Changes</Button>
+                  <Button type="submit">Save Changes</Button>
                 </form>
               </CardContent>
             </Card>

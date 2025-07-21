@@ -3,16 +3,16 @@ export type VitalSignDataPoint = {
   value: number;
 };
 
-const generateSinusoidalData = (count: number, period: number, amplitude: number, noise: number, offset: number): VitalSignDataPoint[] => {
+export const generateSinusoidalData = (count: number, period: number, amplitude: number, noise: number, offset: number): VitalSignDataPoint[] => {
   return Array.from({ length: count }, (_, i) => ({
     time: i,
     value: parseFloat((Math.sin(i / period) * amplitude + (Math.random() - 0.5) * noise + offset).toFixed(2)),
   }));
 };
 
-const generateEcgData = (count: number): VitalSignDataPoint[] => {
+export const generateEcgData = (count: number): VitalSignDataPoint[] => {
     const data: VitalSignDataPoint[] = [];
-    const heartRate = 60; // beats per minute
+    const heartRate = 60 + Math.random() * 10 - 5; // Add some variability
     const sampleRate = 250; // Hz
     const duration = count / sampleRate;
     const numBeats = Math.floor(duration * (heartRate / 60));
@@ -20,7 +20,7 @@ const generateEcgData = (count: number): VitalSignDataPoint[] => {
     for (let beat = 0; beat < numBeats; beat++) {
         const t0 = beat * (60 / heartRate);
         const pWave = (t: number) => 0.1 * Math.exp(-Math.pow((t - t0 - 0.1) / 0.03, 2));
-        const qrsComplex = (t: number) => 1.0 * Math.exp(-Math.pow((t - t0 - 0.25) / 0.04, 2)) - 0.2 * Math.exp(-Math.pow((t - t0 - 0.22) / 0.05, 2));
+        const qrsComplex = (t: number) => (1.0 + (Math.random() - 0.5) * 0.1) * Math.exp(-Math.pow((t - t0 - 0.25) / 0.04, 2)) - 0.2 * Math.exp(-Math.pow((t - t0 - 0.22) / 0.05, 2));
         const tWave = (t: number) => 0.2 * Math.exp(-Math.pow((t - t0 - 0.45) / 0.08, 2));
         
         for (let i = 0; i < sampleRate * (60/heartRate); i++) {

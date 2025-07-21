@@ -7,14 +7,16 @@ type User = {
   name: string;
   email: string;
   role: 'doctor' | 'patient' | 'caretaker';
+  location: string;
 };
 
 type AuthContextType = {
   user: User | null;
   loading: boolean;
-  login: (userData: User) => void;
+  login: (userData: Omit<User, 'location'>) => void;
   logout: () => void;
   signup: (userData: User) => void;
+  updateUser: (userData: User) => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -38,9 +40,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
-  const login = (userData: User) => {
-    localStorage.setItem('user', JSON.stringify(userData));
-    setUser(userData);
+  const login = (userData: Omit<User, 'location'>) => {
+    const fullUserData = { ...userData, location: 'San Francisco, CA' }; // Default location for simplicity
+    localStorage.setItem('user', JSON.stringify(fullUserData));
+    setUser(fullUserData);
     router.push('/');
   };
 
@@ -56,8 +59,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     router.push('/login-options');
   };
 
+  const updateUser = (userData: User) => {
+    localStorage.setItem('user', JSON.stringify(userData));
+    setUser(userData);
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, signup }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, signup, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

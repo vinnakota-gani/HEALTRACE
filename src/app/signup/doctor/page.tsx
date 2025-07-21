@@ -15,6 +15,7 @@ export default function DoctorSignup() {
   const { signup } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [location, setLocation] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,7 +29,7 @@ export default function DoctorSignup() {
     setLoading(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
-    signup({ email, name, role: 'doctor' });
+    signup({ email, name, location, role: 'doctor' });
     router.push('/');
   };
 
@@ -67,6 +68,17 @@ export default function DoctorSignup() {
               />
             </div>
             <div className="grid gap-2">
+                <Label htmlFor="location">Location</Label>
+                <Input
+                    id="location"
+                    type="text"
+                    placeholder="e.g., San Francisco, CA"
+                    required
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                />
+            </div>
+             <div className="grid gap-2">
               <Label htmlFor="password">Password</Label>
               <Input 
                 id="password" 
