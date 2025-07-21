@@ -1,11 +1,34 @@
+"use client";
+
 import { Header } from '@/components/header';
 import { VitalsOverview } from '@/components/vitals-overview';
 import { ChartCard } from '@/components/chart-card';
 import { AiAnalysisCard } from '@/components/ai-analysis-card';
 import { ecgData, eegData, ppgData } from '@/lib/mock-data';
 import { HeartPulse, BrainCircuit, Activity } from 'lucide-react';
+import { useAuth } from '@/context/auth-context';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function Home() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login-options');
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return (
+      <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background">
+        <Activity className="h-12 w-12 animate-pulse text-primary" />
+        <p className="mt-4 text-muted-foreground">Loading Your Dashboard...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       <Header />
