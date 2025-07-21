@@ -65,9 +65,9 @@ export default function PatientLogin() {
             </Button>
           </form>
            <div className="mt-4 text-center text-sm">
-            Not a patient?{' '}
-            <Link href="/login/doctor" className="underline">
-              Login as a doctor
+            Don&apos;t have an account?{' '}
+            <Link href="/signup/patient" className="underline">
+              Sign Up
             </Link>
           </div>
         </CardContent>

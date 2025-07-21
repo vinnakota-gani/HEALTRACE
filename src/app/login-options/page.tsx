@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { User, Stethoscope, Activity, HeartHandshake } from 'lucide-react';
+import Link from 'next/link';
 
 export default function LoginOptions() {
   const router = useRouter();
@@ -47,6 +48,12 @@ export default function LoginOptions() {
             I am a Caretaker
           </Button>
         </CardContent>
+         <div className="p-6 pt-0 text-center text-sm">
+            New to HEALTRACE?{' '}
+            <Link href="/signup-options" className="underline">
+              Sign Up
+            </Link>
+          </div>
       </Card>
     </div>
   );

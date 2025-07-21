@@ -65,13 +65,10 @@ export default function CaretakerLogin() {
             </Button>
           </form>
            <div className="mt-4 text-center text-sm">
-            Are you a {' '}
-            <Link href="/login/patient" className="underline">
-              Patient
-            </Link> or a {' '}
-             <Link href="/login/doctor" className="underline">
-              Doctor
-            </Link>?
+            Don&apos;t have an account?{' '}
+            <Link href="/signup/caretaker" className="underline">
+              Sign Up
+            </Link>
           </div>
         </CardContent>
       </Card>
