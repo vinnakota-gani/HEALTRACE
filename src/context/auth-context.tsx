@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 type User = {
   name: string;
   email: string;
-  role: 'doctor' | 'patient';
+  role: 'doctor' | 'patient' | 'caretaker';
 };
 
 type AuthContextType = {

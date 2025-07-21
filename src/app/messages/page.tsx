@@ -12,7 +12,7 @@ import { useState } from 'react';
 
 type Message = {
   id: number;
-  sender: 'patient' | 'doctor';
+  sender: 'patient' | 'doctor' | 'caretaker';
   text: string;
   timestamp: string;
   medication?: string;
@@ -36,7 +36,7 @@ export default function MessagesPage() {
 
         const message: Message = {
             id: messages.length + 1,
-            sender: user.role as 'patient' | 'doctor',
+            sender: user.role as 'patient' | 'doctor' | 'caretaker',
             text: newMessage,
             timestamp: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
         };
@@ -45,13 +45,27 @@ export default function MessagesPage() {
         setNewMessage('');
     };
 
+    const getChatParticipant = () => {
+        if (!user) return "";
+        switch(user.role) {
+            case 'doctor':
+                return "Chat with Patient John Doe";
+            case 'patient':
+                return "Chat with Dr. Smith";
+            case 'caretaker':
+                return "Chat with Patient John Doe & Dr. Smith";
+            default:
+                return "Chat";
+        }
+    }
+
   return (
     <div className="flex h-screen w-full flex-col bg-background">
       <Header />
       <main className="flex flex-1 flex-col p-4 md:p-6">
         <div className="flex h-full flex-col rounded-lg border">
           <div className="border-b p-4">
-            <h1 className="text-xl font-semibold">{user?.role === 'doctor' ? "Chat with Patient John Doe" : "Chat with Dr. Smith"}</h1>
+            <h1 className="text-xl font-semibold">{getChatParticipant()}</h1>
           </div>
           <ScrollArea className="flex-1 p-4">
             <div className="space-y-4">
@@ -65,8 +79,8 @@ export default function MessagesPage() {
                 >
                     {msg.sender !== user?.role && (
                          <Avatar className="h-8 w-8">
-                            <AvatarImage src={msg.sender === 'doctor' ? `https://placehold.co/40x40.png` : `https://placehold.co/40x40.png`} data-ai-hint={msg.sender === 'doctor' ? "professional doctor" : "generic person"} />
-                            <AvatarFallback>{msg.sender === 'doctor' ? 'DR' : 'PT'}</AvatarFallback>
+                            <AvatarImage src={`https://placehold.co/40x40.png`} data-ai-hint={msg.sender === 'doctor' ? "professional doctor" : "generic person"} />
+                            <AvatarFallback>{msg.sender.substring(0,2).toUpperCase()}</AvatarFallback>
                         </Avatar>
                     )}
                   <div
@@ -89,8 +103,8 @@ export default function MessagesPage() {
                   </div>
                    {msg.sender === user?.role && (
                          <Avatar className="h-8 w-8">
-                            <AvatarImage src={msg.sender === 'doctor' ? `https://placehold.co/40x40.png` : `https://placehold.co/40x40.png`} data-ai-hint={msg.sender === 'doctor' ? "professional doctor" : "generic person"}/>
-                            <AvatarFallback>{msg.sender === 'doctor' ? 'DR' : 'PT'}</AvatarFallback>
+                            <AvatarImage src={`https://placehold.co/40x40.png`} data-ai-hint={user.role === 'doctor' ? "professional doctor" : "generic person"}/>
+                            <AvatarFallback>{user.role.substring(0,2).toUpperCase()}</AvatarFallback>
                         </Avatar>
                     )}
                 </div>

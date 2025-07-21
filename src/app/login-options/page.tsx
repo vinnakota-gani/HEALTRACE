@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { User, Stethoscope, Activity } from 'lucide-react';
+import { User, Stethoscope, Activity, HeartHandshake } from 'lucide-react';
 
 export default function LoginOptions() {
   const router = useRouter();
@@ -36,6 +36,15 @@ export default function LoginOptions() {
           >
             <Stethoscope className="mr-2" />
             I am a Doctor
+          </Button>
+           <Button
+            size="lg"
+            variant="outline"
+            className="w-full"
+            onClick={() => router.push('/login/caretaker')}
+          >
+            <HeartHandshake className="mr-2" />
+            I am a Caretaker
           </Button>
         </CardContent>
       </Card>
