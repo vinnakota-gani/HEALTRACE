@@ -1,0 +1,39 @@
+import { VitalsOverviewCard } from './vitals-overview-card';
+import { Thermometer, HeartPulse, Droplets } from 'lucide-react';
+import { BloodPressureIcon } from './icons';
+import { vitalSigns } from '@/lib/mock-data';
+
+export function VitalsOverview() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
+      <VitalsOverviewCard 
+        title="Body Temperature" 
+        value={`${vitalSigns.bodyTemperature.value}${vitalSigns.bodyTemperature.unit}`} 
+        icon={<Thermometer className="h-5 w-5 text-muted-foreground" />} 
+        status={vitalSigns.bodyTemperature.status}
+        statusText={`Normal range: 97°F - 99°F`}
+      />
+      <VitalsOverviewCard 
+        title="Heart Rate" 
+        value={`${vitalSigns.heartRate.value} ${vitalSigns.heartRate.unit}`} 
+        icon={<HeartPulse className="h-5 w-5 text-muted-foreground" />} 
+        status={vitalSigns.heartRate.status}
+        statusText={`Normal range: 60 - 100 bpm`}
+      />
+      <VitalsOverviewCard 
+        title="Blood Pressure" 
+        value={`${vitalSigns.bloodPressure.systolic}/${vitalSigns.bloodPressure.diastolic} ${vitalSigns.bloodPressure.unit}`} 
+        icon={<BloodPressureIcon className="h-5 w-5 text-muted-foreground" />} 
+        status={vitalSigns.bloodPressure.status}
+        statusText={`Normal: <120/80 mmHg`}
+      />
+      <VitalsOverviewCard 
+        title="SpO2" 
+        value={`${vitalSigns.spo2.value}${vitalSigns.spo2.unit}`} 
+        icon={<Droplets className="h-5 w-5 text-muted-foreground" />} 
+        status={vitalSigns.spo2.status}
+        statusText={`Normal range: 95% - 100%`}
+      />
+    </div>
+  );
+}

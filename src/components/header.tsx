@@ -1,0 +1,100 @@
+"use client"
+import Link from "next/link"
+import { Activity, Download, FileCsv, FilePdf, User } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { allVitalsForAnalysis } from "@/lib/mock-data"
+
+export function Header() {
+    const exportToCsv = (data: object, filename: string) => {
+        let csvContent = "data:text/csv;charset=utf-8,";
+        if(Array.isArray(data)) {
+            const header = Object.keys(data[0]).join(",");
+            const rows = data.map(obj => Object.values(obj).join(","));
+            csvContent += header + "\r\n" + rows.join("\r\n");
+        } else {
+             const rows = Object.entries(data).map(([key, value]) => {
+                if(typeof value === 'object' && value !== null) {
+                    return `${key},${Object.values(value).join(',')}`;
+                }
+                return `${key},${value}`
+             });
+             csvContent += "key,value\r\n" + rows.join("\r\n");
+        }
+    
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
+
+    const handleExport = (format: 'csv' | 'pdf') => {
+        if(format === 'csv') {
+            exportToCsv(allVitalsForAnalysis.ecg, "healtrace_ecg_data.csv");
+            exportToCsv(allVitalsForAnalysis.eeg, "healtrace_eeg_data.csv");
+            exportToCsv(allVitalsForAnalysis.ppg, "healtrace_ppg_data.csv");
+            exportToCsv(allVitalsForAnalysis.vitals, "healtrace_vitals_data.csv");
+        } else {
+            // PDF export logic would go here
+            alert("PDF export functionality is not yet implemented.");
+        }
+    }
+
+
+  return (
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6">
+      <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
+        <Link href="#" className="flex items-center gap-2 text-lg font-semibold md:text-base">
+          <Activity className="h-6 w-6 text-primary" />
+          <span className="font-bold">HEALTRACE</span>
+        </Link>
+      </nav>
+      <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="secondary" size="icon" className="rounded-full">
+              <User className="h-5 w-5" />
+              <span className="sr-only">Toggle user menu</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem>Support</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Logout</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+         <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button>
+              <Download className="mr-2 h-4 w-4" />
+              Export Data
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={() => handleExport('csv')}>
+                <FileCsv className="mr-2 h-4 w-4" />
+                Export as CSV
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => handleExport('pdf')}>
+                <FilePdf className="mr-2 h-4 w-4" />
+                Export as PDF
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </header>
+  )
+}
