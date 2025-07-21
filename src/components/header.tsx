@@ -1,6 +1,6 @@
 "use client"
 import Link from "next/link"
-import { Activity, Download, FileCsv, FilePdf, User } from "lucide-react"
+import { Activity, Download, FileSpreadsheet, FileText, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -85,11 +85,11 @@ export function Header() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={() => handleExport('csv')}>
-                <FileCsv className="mr-2 h-4 w-4" />
+                <FileSpreadsheet className="mr-2 h-4 w-4" />
                 Export as CSV
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => handleExport('pdf')}>
-                <FilePdf className="mr-2 h-4 w-4" />
+                <FileText className="mr-2 h-4 w-4" />
                 Export as PDF
             </DropdownMenuItem>
           </DropdownMenuContent>

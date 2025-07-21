@@ -34,7 +34,7 @@ const generateEcgData = (count: number): VitalSignDataPoint[] => {
 };
 
 
-export const ecgData: VitalSignDataPoint[] = ecgData(500);
+export const ecgData: VitalSignDataPoint[] = generateEcgData(500);
 export const eegData: VitalSignDataPoint[] = generateSinusoidalData(100, 10, 30, 10, 0);
 export const ppgData: VitalSignDataPoint[] = generateSinusoidalData(100, 20, 1, 0.1, 1.5);
 
