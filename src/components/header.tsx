@@ -1,6 +1,6 @@
 "use client"
 import Link from "next/link"
-import { Activity, Download, FileSpreadsheet, FileText, User, LogOut, Settings, MessageSquare, LayoutDashboard } from "lucide-react"
+import { Activity, Download, FileSpreadsheet, FileText, User, LogOut, Settings, MessageSquare, LayoutDashboard, Bell } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -13,10 +13,13 @@ import {
 import { allVitalsForAnalysis } from "@/lib/mock-data"
 import { useAuth } from "@/context/auth-context"
 import { useRouter } from "next/navigation"
+import { useNotifications } from "@/context/notification-context"
+import { Badge } from "./ui/badge"
 
 export function Header() {
     const { user, logout } = useAuth();
     const router = useRouter();
+    const { notifications } = useNotifications();
 
     const exportToCsv = (data: object, filename: string) => {
         let csvContent = "data:text/csv;charset=utf-8,";
@@ -77,6 +80,32 @@ export function Header() {
       <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
         {user ? (
           <>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="relative rounded-full">
+                        <Bell className="h-5 w-5" />
+                        {notifications.length > 0 && (
+                            <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 justify-center p-0">{notifications.length}</Badge>
+                        )}
+                        <span className="sr-only">Toggle notifications</span>
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80">
+                    <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    {notifications.length > 0 ? (
+                        notifications.map(n => (
+                            <DropdownMenuItem key={n.id} className="flex flex-col items-start gap-1 whitespace-normal">
+                                <p className="font-semibold">{n.title}</p>
+                                <p className="text-xs text-muted-foreground">{n.description}</p>
+                            </DropdownMenuItem>
+                        ))
+                    ) : (
+                         <DropdownMenuItem disabled>No new notifications</DropdownMenuItem>
+                    )}
+                </DropdownMenuContent>
+            </DropdownMenu>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="secondary" size="icon" className="rounded-full">

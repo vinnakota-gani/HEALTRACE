@@ -8,19 +8,26 @@ import { vitalSigns } from '@/lib/mock-data';
 import { useAuth } from '@/context/auth-context';
 import { useState, useEffect } from 'react';
 import { CriticalAlert } from './critical-alert';
+import { useNotifications } from '@/context/notification-context';
 
 export function VitalsOverview() {
   const { user } = useAuth();
   const [showAlert, setShowAlert] = useState(false);
+  const { addNotification } = useNotifications();
 
   useEffect(() => {
     if (user?.role === 'doctor' || user?.role === 'caretaker') {
       const isCritical = Object.values(vitalSigns).some(vital => vital.status !== 'normal');
       if (isCritical) {
         setShowAlert(true);
+        addNotification({
+            id: `crit-${Date.now()}`,
+            title: "Critical Patient Alert",
+            description: "A patient's vital signs are outside the normal range. Please check immediately.",
+        })
       }
     }
-  }, [user?.role]);
+  }, [user?.role, addNotification]);
 
   const handleCloseAlert = () => {
     setShowAlert(false);
